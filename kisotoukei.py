@@ -6,28 +6,40 @@ import streamlit as st
 # ページの設定
 st.set_page_config(page_title="基礎統計アプリ", layout="wide")
 
+
 # ==========================================
 # 1. パスワード認証機能
 # ==========================================
 def check_password():
-    # パスワード入力状態を管理
-    if "password_correct" not in st.session_state:
-        st.session_state["password_correct"] = False
+  # パスワード入力状態を管理
+  if "password_correct" not in st.session_state:
+    st.session_state["password_correct"] = False
 
-    if not st.session_state["password_correct"]:
-        st.warning("このアプリは特定の人だけが利用できます。パスワードを入力してください。")
-        pwd = st.text_input("パスワード", type="password")
-        
-        if pwd:
-            # Secretsに登録したパスワードと一致するか確認
-            if pwd == st.secrets["APP_PASSWORD"]:
-                st.session_state["password_correct"] = True
-                st.rerun()  # 画面を再読み込みしてアプリ本体を表示
-            else:
-                st.error("パスワードが間違っています。")
-        return False
-    return True
+  if not st.session_state["password_correct"]:
+    st.warning(
+        "このアプリは特定の人だけが利用できます。パスワードを入力してください。"
+    )
+    pwd = st.text_input("パスワード", type="password")
 
+    if pwd:
+      # Secretsに登録したパスワードと一致するか確認
+      if pwd == st.secrets["APP_PASSWORD"]:
+        st.session_state["password_correct"] = True
+        st.rerun()  # 画面を再読み込みしてアプリ本体を表示
+      else:
+        st.error("パスワードが間違っています。")
+    return False
+  return True
+
+
+# パスワードが一致しない場合はここで処理を中断
+if not check_password():
+  st.stop()
+
+
+# ==========================================
+# アプリ本体の処理
+# ==========================================
 st.title("📊 基礎統計アプリ")
 st.write(
     "エクセルファイルをアップロードして、データの選択や各種グラフ（棒グラフ、折れ線グラフ、円グラフ、ヒストグラム）の作成、実行コードの確認が行えます。"
